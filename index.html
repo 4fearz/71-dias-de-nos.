@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>71 dias de nós ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap');
+:root{--wine:#713e49;--rose:#b77e7e;--ink:#49343a;--muted:#927d79;--cream:#f6eee5;--paper:#fffaf3;--line:#dfcfc4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 15% 15%,#ead8d0 0,transparent 36%),radial-gradient(ellipse at 88% 82%,#e7d5ca 0,transparent 32%),linear-gradient(135deg,#f1e4dc,#f8f0e8 48%,#eadbd2);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+main{min-height:100vh;display:grid;place-items:center;padding:34px 18px;position:relative}
+.paper{width:min(100%,720px);min-height:690px;background:rgba(255,250,243,.76);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 80px rgba(105,68,64,.12);position:relative;display:flex;align-items:center;justify-content:center;padding:55px 28px 62px;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid rgba(183,126,126,.25);pointer-events:none}
+.inner{position:relative;z-index:1;text-align:center;width:100%;max-width:510px}
+.top{font:10px 'DM Sans',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#a27b76}
+.flower{font-size:28px;color:#b77e7e;margin:25px 0 18px;line-height:1}
+.script{font:clamp(30px,6vw,43px) 'Parisienne',cursive;color:var(--rose);margin-bottom:7px}
+h1{font-weight:400;font-size:clamp(55px,10vw,84px);line-height:.86;letter-spacing:-.045em;color:var(--wine);margin:0}
+h1 span{font-style:italic;font-weight:300}
+.subtitle{font-size:clamp(18px,3vw,22px);line-height:1.45;color:#866c6b;max-width:390px;margin:26px auto 0}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:38px auto 25px;color:#c18c8b;font-size:14px}
+.divider:before,.divider:after{content:"";height:1px;width:54px;background:#ddc6bd}
+.label{font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a17d78;margin-bottom:16px}
+.timer{display:flex;justify-content:center;align-items:flex-start;gap:clamp(9px,3vw,24px);font-variant-numeric:tabular-nums}
+.unit{min-width:60px}.num{font:clamp(31px,6vw,43px) 'Cormorant Garamond',serif;color:var(--wine);font-weight:500;line-height:1}
+.unit small{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a28c86;margin-top:8px}
+.colon{font-size:27px;color:#c49a93;line-height:1}
+.note{font-size:16px;font-style:italic;color:#9c827c;margin:18px auto 0}
+button{margin-top:38px;border:1px solid #a96f73;border-radius:2px;background:var(--wine);color:#fff8f0;padding:16px 35px;font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 7px 18px rgba(113,62,73,.16);transition:.25s}
+button:hover{background:#925764;transform:translateY(-2px);box-shadow:0 10px 22px rgba(113,62,73,.2)}
+.bottom{position:absolute;bottom:30px;left:0;right:0;text-align:center;font:9px 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#b1938b}
+.corner{position:absolute;color:#b77e7e;opacity:.58;font-size:27px}
+.c1{top:36px;left:38px;transform:rotate(-20deg)}.c2{top:38px;right:38px;transform:rotate(18deg)}.c3{bottom:38px;left:38px;transform:rotate(20deg)}.c4{bottom:38px;right:38px;transform:rotate(-15deg)}
+#next{display:none;animation:fade .8s ease both}
+#next .script{font-size:37px;margin-bottom:18px}
+#next h2{font-size:clamp(38px,7vw,57px);font-weight:400;color:var(--wine);line-height:1.02;margin:0}
+#next p{font-size:20px;line-height:1.55;color:#866c6b;max-width:430px;margin:24px auto}
+#next button{margin-top:15px}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-height:760px){.paper{min-height:620px}.divider{margin-top:26px;margin-bottom:19px}button{margin-top:27px}}
+@media(max-width:480px){.paper{min-height:650px;padding:42px 22px}.paper:before{inset:8px}.corner{font-size:20px}.c1,.c3{left:22px}.c2,.c4{right:22px}}
+
+/* Continuação: caixa de mensagens */
+#inbox,#messageView,#endView{display:none;animation:fade .55s ease both}
+#inbox .inner,#messageView .inner,#endView .inner{max-width:530px}
+#next .continue{margin-top:15px}
+.notice-list{margin:22px auto 0;max-width:470px}
+.notice{display:flex;align-items:center;gap:13px;text-align:left;background:#fffaf6;border:1px solid #eadbd2;padding:14px 15px;margin:10px 0;border-radius:5px;cursor:pointer;box-shadow:0 5px 14px rgba(100,65,64,.05);transition:transform .22s,box-shadow .22s,border-color .22s;position:relative;width:100%}
+.notice:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(100,65,64,.1);border-color:#d8b8b3}
+.notice-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f0dfd9;color:#935e68;font-size:20px;flex:none}
+.notice-body{flex:1;min-width:0}.notice-title{font:500 12px 'DM Sans',sans-serif;color:#69464d}.notice-preview{font:15px 'Cormorant Garamond',serif;color:#927d79;margin-top:4px}
+.notice-time{font:9px 'DM Sans',sans-serif;color:#aa9891;align-self:flex-start;white-space:nowrap}
+.notice-dot{width:7px;height:7px;border-radius:50%;background:#bd777c;position:absolute;right:12px;bottom:12px}
+.notice.read .notice-dot{background:#d9c9c1}.notice.read{opacity:.78}
+.inbox-hint{font:10px 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#a88780;margin:22px 0 0}
+.inbox-progress{height:3px;background:#eadbd2;margin:18px auto 0;max-width:280px;border-radius:5px;overflow:hidden}
+.inbox-progress span{display:block;width:0;height:100%;background:#b77e7e;transition:width .3s}
+.message-card{background:#fffaf6;border:1px solid #eadbd2;padding:25px 22px;margin:24px auto 0;max-width:440px;min-height:235px;text-align:left;box-shadow:0 10px 30px rgba(100,65,64,.07)}
+.message-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee1d9;padding-bottom:13px}
+.message-head .notice-avatar{width:35px;height:35px;font-size:17px}
+.message-head strong{font:500 11px 'DM Sans',sans-serif;color:#69464d}
+.message-head small{display:block;font:9px 'DM Sans',sans-serif;color:#aa9891;margin-top:3px}
+.message-copy{font-size:21px;line-height:1.55;color:#684e52;margin:21px 0;white-space:pre-wrap;min-height:95px}
+.message-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.message-actions button{margin-top:0;padding:12px 17px}
+.message-actions .secondary{background:transparent;color:var(--wine);box-shadow:none}
+#endView h2{font-size:clamp(38px,7vw,54px);font-weight:400;color:var(--wine);margin:10px 0}
+#endView p{font-size:20px;line-height:1.5;color:#866c6b}
+#endView button{margin-top:18px}
+
+/* Dez pequenos motivos: cartões interativos */
+#reasonsView{display:none;animation:fade .65s ease both}
+#reasonsView .inner{max-width:560px}
+.reasons-title{font-size:clamp(39px,7vw,58px);font-weight:400;line-height:.98;color:var(--wine);margin:8px 0 12px}
+.reasons-intro{font-size:19px;line-height:1.4;color:#866c6b;max-width:410px;margin:0 auto}
+.reason-progress{display:flex;align-items:center;justify-content:center;gap:10px;margin:19px auto 17px;font:9px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a17d78}
+.reason-progress-track{height:3px;width:130px;background:#eadbd2;border-radius:4px;overflow:hidden}
+.reason-progress-track span{display:block;height:100%;width:0;background:#b77e7e;transition:width .35s}
+.reason-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:460px;margin:0 auto}
+.love-card{appearance:none;position:relative;margin:0;padding:0;width:100%;height:112px;border:0;background:transparent;box-shadow:none;perspective:900px;cursor:pointer;letter-spacing:0;text-transform:none}
+.love-card:hover{background:transparent;transform:translateY(-2px);box-shadow:none}
+.love-card-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.love-card.flipped .love-card-inner{transform:rotateY(180deg)}
+.love-card-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px;border:1px solid #e5d2c9;border-radius:4px;background:linear-gradient(145deg,#fffaf5,#f5e9e1);box-shadow:0 5px 14px rgba(100,65,64,.07);backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#80565d}
+.love-card-face:after{content:'';position:absolute;inset:5px;border:1px solid rgba(183,126,126,.2);pointer-events:none}
+.love-card-front .card-number{font:10px 'DM Sans',sans-serif;letter-spacing:.18em;color:#ad8580}
+.love-card-front .card-heart{font:25px 'Cormorant Garamond',serif;color:#b77e7e}
+.love-card-front .card-prompt{font:9px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#947772}
+.love-card-back{transform:rotateY(180deg);background:linear-gradient(145deg,#f8eee8,#fffaf5);padding:13px}
+.love-card-back .card-reveal{font:17px/1.25 'Cormorant Garamond',serif;color:#704b53}
+.love-card-back .card-tap{font:8px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ad8580;margin-top:3px}
+.reasons-ending{display:none;margin:19px auto 0;padding:13px 16px;max-width:440px;border-top:1px solid #e4d2c9;border-bottom:1px solid #e4d2c9;color:#8b6868;font:italic 18px/1.4 'Cormorant Garamond',serif;animation:fade .6s ease both}
+#reasonsView .reason-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+#reasonsView .reason-actions button{margin-top:0;padding:12px 17px}
+#reasonsView .reason-actions .secondary{background:transparent;color:var(--wine);box-shadow:none}
+@media(max-width:480px){#reasonsView .paper{min-height:650px}.love-card{height:104px}.reason-grid{gap:8px}.love-card-back .card-reveal{font-size:16px}}
+
+
+/* Abertura cinematográfica do diário */
+#whyIntroView{display:none;position:relative;overflow:hidden;min-height:680px;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,rgba(132,54,68,.42),transparent 42%),radial-gradient(ellipse at 8% 95%,rgba(35,10,18,.8),transparent 42%),linear-gradient(145deg,#250e17,#4b1725 48%,#2a101b);border:1px solid rgba(246,218,206,.22);box-shadow:0 28px 90px rgba(48,20,28,.28);color:#f9eee6}
+#whyIntroView:before{border-color:rgba(236,207,194,.2)}
+#whyIntroView .inner{position:relative;z-index:2;max-width:560px;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.intro-ornament{font:clamp(36px,8vw,62px) 'Cormorant Garamond',serif;color:#d7a29e;opacity:.9;animation:ornamentIn 1.4s ease both;text-shadow:0 5px 24px rgba(0,0,0,.25)}
+.intro-kicker{font:9px 'DM Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#dcbab1;margin:25px 0 22px;opacity:0;animation:introRise .9s .35s ease forwards}
+.intro-script{font:clamp(34px,7vw,49px) 'Parisienne',cursive;color:#e8b9b1;margin:0 0 8px;opacity:0;animation:introRise 1s .75s ease forwards}
+.intro-heading{font:400 clamp(49px,10vw,76px)/.94 'Cormorant Garamond',serif;color:#fff5ed;margin:0;text-align:center;opacity:0;animation:introRise 1.1s 1.15s ease forwards;text-shadow:0 8px 32px rgba(0,0,0,.24)}
+.intro-heading em{font-style:italic;color:#e7b6ad}
+.intro-divider{width:70px;height:1px;background:linear-gradient(90deg,transparent,#d5a39a,transparent);margin:27px auto 24px;opacity:0;animation:introRise .8s 1.65s ease forwards}
+.intro-note{font:italic 17px/1.5 'Cormorant Garamond',serif;color:#e2c8c0;max-width:300px;text-align:center;margin:0 0 31px;opacity:0;animation:introRise .9s 1.9s ease forwards}
+#whyIntroStart{opacity:0;animation:introRise .9s 2.25s ease forwards;background:linear-gradient(135deg,#f4e4d9,#d9b1a8);color:#542331;border:1px solid rgba(255,255,255,.4);box-shadow:0 9px 30px rgba(10,0,4,.24);padding:14px 25px;letter-spacing:.04em}
+.intro-petal{position:absolute;z-index:1;top:-40px;color:rgba(222,157,157,.55);font:22px Georgia,serif;animation:petalFall linear infinite;pointer-events:none}
+.intro-petal.p1{left:13%;animation-duration:12s;animation-delay:-2s}.intro-petal.p2{left:76%;font-size:16px;animation-duration:15s;animation-delay:-8s}.intro-petal.p3{left:91%;font-size:26px;animation-duration:18s;animation-delay:-5s}.intro-petal.p4{left:34%;font-size:13px;animation-duration:14s;animation-delay:-10s}.intro-petal.p5{left:58%;font-size:19px;animation-duration:17s;animation-delay:-4s}
+.intro-thorn{position:absolute;color:rgba(215,165,156,.18);font:clamp(60px,14vw,120px)/1 'Cormorant Garamond',serif;pointer-events:none;z-index:1}.intro-thorn.left{left:-13px;bottom:35px;transform:rotate(-30deg)}.intro-thorn.right{right:-12px;top:45px;transform:rotate(145deg)}
+@keyframes introRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ornamentIn{from{opacity:0;transform:scale(.7) rotate(-20deg)}to{opacity:.9;transform:scale(1) rotate(0)}}
+@keyframes petalFall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}12%{opacity:.7}85%{opacity:.45}100%{transform:translate3d(45px,760px,0) rotate(260deg);opacity:0}}
+@media(max-width:480px){#whyIntroView{min-height:650px;padding:22px 18px}#whyIntroView .inner{min-height:600px}.intro-note{font-size:16px}}
+
+/* Novo capítulo: os 10 porquês — diário vinho, páginas que viram */
+#whyView{display:none;animation:fade .65s ease both;background:radial-gradient(ellipse at 18% 12%,#9a5962 0,transparent 34%),radial-gradient(ellipse at 85% 88%,#48242d 0,transparent 42%),linear-gradient(145deg,#4b2730,#713b47 55%,#3e2029);border:1px solid rgba(255,255,255,.18);box-shadow:0 28px 90px rgba(48,20,28,.28);color:#f8eee5}
+#whyView:before{border-color:rgba(236,207,194,.22)}
+#whyView .inner{max-width:540px}
+.why-kicker{font:9px 'DM Sans',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#e2c1b6;margin-bottom:20px}
+.why-script{font:clamp(34px,7vw,48px) 'Parisienne',cursive;color:#e5b8ae;margin:0 0 5px}
+.why-title{font:400 clamp(42px,8vw,65px)/.94 'Cormorant Garamond',serif;color:#fff5eb;margin:0}
+.why-subtitle{font:17px/1.5 'Cormorant Garamond',serif;color:#e3c9c1;max-width:360px;margin:18px auto 27px}
+.why-book{position:relative;max-width:450px;margin:0 auto;padding:25px 25px 21px 34px;background:repeating-linear-gradient(0deg,rgba(126,86,74,.045) 0,rgba(126,86,74,.045) 1px,transparent 1px,transparent 28px),linear-gradient(135deg,#fbf1e6,#e8d5c8);color:#56333b;border:1px solid rgba(255,255,255,.48);border-left:7px solid #9b6268;box-shadow:0 18px 35px rgba(28,10,16,.28),inset 9px 0 13px rgba(92,49,52,.10);transform:rotate(-.6deg);transform-origin:left center;min-height:570px;display:flex;flex-direction:column;justify-content:space-between;perspective:1000px;backface-visibility:hidden}
+.why-book:before{content:'';position:absolute;inset:8px;border:1px solid rgba(128,72,77,.22);pointer-events:none}.why-book:after{content:'';position:absolute;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(82,43,47,.18),transparent);pointer-events:none}
+.why-book:after{content:'♡';position:absolute;right:22px;top:12px;color:#b77e7e;font-size:18px}
+.why-page-number{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#a47773;text-align:left}
+.why-copy{font:clamp(16px,2.2vw,18px)/1.55 'Cormorant Garamond',serif;color:#633d45;margin:18px 0;text-align:left;white-space:pre-wrap;overflow-y:auto;max-height:54vh;padding:0 7px 0 2px;scrollbar-width:thin;scrollbar-color:#c99e96 transparent}
+.why-scroll-wrap{display:flex;align-items:stretch;gap:9px;min-width:0}.why-scroll-wrap .why-copy{flex:1;min-width:0}.why-scroll-indicator{width:5px;flex:0 0 5px;align-self:stretch;min-height:72px;margin:20px 1px 18px 0;border-radius:8px;background:rgba(157,103,103,.18);position:relative;opacity:0;transition:opacity .2s}.why-scroll-indicator.visible{opacity:1}.why-scroll-thumb{position:absolute;left:0;top:0;width:5px;height:24px;border-radius:8px;background:#b77e7e;box-shadow:0 0 0 2px rgba(183,126,126,.12);transition:top .08s linear}.why-scroll-hint{font:8px 'DM Sans',sans-serif;letter-spacing:.12em;color:#a47773;text-align:center;margin:-7px 0 8px;opacity:.85}
+.why-rule{height:1px;width:54px;background:#c99e96;margin:0 auto 15px}
+.why-sign{font:italic 15px 'Cormorant Garamond',serif;color:#9a706e;text-align:center}
+.why-book.turn-next{animation:pageNext .78s cubic-bezier(.22,.7,.18,1) both}.why-book.turn-prev{animation:pagePrev .78s cubic-bezier(.22,.7,.18,1) both}
+@keyframes pageNext{0%{opacity:.8;transform:perspective(1100px) rotateY(0deg) rotate(-.6deg);filter:brightness(1)}42%{opacity:.95;transform:perspective(1100px) rotateY(-72deg) rotate(-1deg);filter:brightness(.76);box-shadow:0 10px 20px rgba(28,10,16,.18)}100%{opacity:1;transform:perspective(1100px) rotateY(0deg) rotate(-.6deg);filter:brightness(1)}}
+@keyframes pagePrev{0%{opacity:.8;transform:perspective(1100px) rotateY(0deg) rotate(-.6deg);filter:brightness(1)}42%{opacity:.95;transform:perspective(1100px) rotateY(72deg) rotate(-1deg);filter:brightness(.76)}100%{opacity:1;transform:perspective(1100px) rotateY(0deg) rotate(-.6deg);filter:brightness(1)}}
+.why-progress{font:9px 'DM Sans',sans-serif;letter-spacing:.18em;color:#e5c9c1;margin:18px 0 0;text-transform:uppercase}
+.why-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:19px}
+.why-controls button{margin:0;padding:13px 17px;background:rgba(255,245,235,.1);border:1px solid rgba(246,221,211,.55);color:#fff5eb;box-shadow:none}
+.why-controls button:disabled{opacity:.3;cursor:default;transform:none}
+.why-controls .why-next{background:#f3e4d9;color:#633a43;border-color:#f3e4d9}
+.why-back{margin-top:19px!important;background:transparent!important;border-color:rgba(246,221,211,.35)!important;color:#e9d2c9!important;box-shadow:none!important;padding:10px 16px!important}
+@media(max-width:480px){#whyView{min-height:650px;padding:32px 14px}.why-book{min-height:590px;padding:23px 18px 20px 25px}.why-copy{font-size:17px;line-height:1.5;max-height:475px;margin:18px 0}.why-controls{gap:8px;flex-wrap:wrap}.why-controls button{padding:12px 13px}}
+
+.spotify-dock{position:fixed;z-index:20;right:14px;bottom:12px;width:min(320px,calc(100vw - 24px));font-family:'DM Sans',sans-serif}
+.player-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 0 auto;padding:10px 15px;border:1px solid #d8b8b3;border-radius:28px;background:rgba(255,250,246,.97);box-shadow:0 5px 18px rgba(90,55,55,.12);color:#713e49;font:10px 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer}
+.player-panel{display:none;margin-bottom:9px;padding:12px;background:rgba(255,250,246,.98);border:1px solid #e3cec5;border-radius:12px;box-shadow:0 10px 28px rgba(90,55,55,.16)}
+.player-panel.open{display:block;animation:fade .2s ease both}
+.player-heading{font:11px 'DM Sans',sans-serif;color:#713e49;margin:0 0 9px}
+.track-list{display:flex;gap:6px;margin-bottom:9px}
+.track-choice{flex:1;margin:0;padding:8px 5px;border:1px solid #dfc9c1;border-radius:7px;background:#fffaf6;color:#79545a;font:9px 'DM Sans',sans-serif;letter-spacing:0;box-shadow:none}
+.track-choice.active{background:#713e49;color:#fff8f0;border-color:#713e49}
+.player-panel iframe{display:block;width:100%;height:80px;border:0;border-radius:8px}
+.player-fallback{display:block;text-align:center;margin-top:8px;color:#8c666b;font:10px 'DM Sans',sans-serif;text-decoration:underline}
+@media(max-width:520px){.paper{min-height:650px}.spotify-dock{right:10px;bottom:10px;width:min(300px,calc(100vw - 20px))}.player-toggle{padding:9px 12px;font-size:9px}}
+
+
+/* Ajustes de toque para iPhone e outros celulares */
+button,.notice,.love-card,.track-choice{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+button{min-height:44px;}
+.notice{min-height:58px;}
+.love-card{min-height:104px;}
+.why-copy{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;}
+@media (hover:none) and (pointer:coarse){
+  button:hover,.notice:hover,.love-card:hover{transform:none;}
+  button:active,.notice:active,.love-card:active{opacity:.88;}
+}
+@media(max-width:480px){
+  main{display:block;padding:12px 10px 110px;}
+  .paper{width:100%;min-height:calc(100svh - 24px);padding-left:18px;padding-right:18px;}
+  #reasonsView .inner{padding:8px 0;}
+  .reason-grid{gap:9px;}
+  .love-card{height:108px;}
+  .love-card-back{padding:10px;}
+  .love-card-back .card-reveal{font-size:15px;line-height:1.22;}
+  .message-copy{font-size:19px;line-height:1.48;}
+  .why-copy{max-height:min(52svh,475px);font-size:17px;line-height:1.48;}
+  .why-book{min-height:0;}
+  .why-controls button{flex:1;}
+}
+
+
+/* Potinho de Momentos — um pequeno presente depois do diário */
+#jarView{display:none;animation:fade .7s ease both;background:radial-gradient(ellipse at 50% 8%,#fff8ef 0,transparent 42%),linear-gradient(145deg,#f5e8df,#ead5ce 58%,#f7eee6);color:#563b40}
+.jar-kicker{font:9px 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a16e72;margin-bottom:16px}
+.jar-script{font:clamp(34px,7vw,48px) 'Parisienne',cursive;color:#a56e78;margin:0 0 4px}
+.jar-title{font:400 clamp(39px,8vw,57px)/.98 'Cormorant Garamond',serif;margin:0;color:#633e48}
+.jar-description{font:17px/1.5 'Cormorant Garamond',serif;color:#80666a;max-width:390px;margin:16px auto 8px}
+.jar-stage{height:260px;display:grid;place-items:center;position:relative;margin:0 auto 5px}
+.jar-glow{position:absolute;width:210px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(190,130,137,.23),transparent 70%);filter:blur(8px)}
+.jar{position:relative;width:142px;height:170px;border:2px solid rgba(139,103,105,.55);border-top:0;border-radius:18px 18px 30px 30px;background:linear-gradient(90deg,rgba(255,255,255,.68),rgba(255,255,255,.15) 22%,rgba(255,255,255,.42) 75%,rgba(255,255,255,.7));box-shadow:inset 8px 0 14px rgba(255,255,255,.7),inset -8px 0 14px rgba(165,117,119,.12),0 16px 28px rgba(103,66,68,.13);display:flex;align-items:end;justify-content:center;padding:18px 10px 15px;transform-origin:50% 85%}
+.jar:before{content:'';position:absolute;top:-9px;left:12px;right:12px;height:16px;border:2px solid #a77c7c;border-radius:6px;background:linear-gradient(#ead6cc,#c99fa0);box-shadow:0 3px 4px #9c747455}
+.jar:after{content:'♡';position:absolute;top:55px;left:0;right:0;text-align:center;font:25px 'Cormorant Garamond';color:rgba(157,105,115,.65)}
+.jar-notes{position:absolute;bottom:12px;left:12px;right:12px;height:86px;display:flex;align-items:end;justify-content:center;gap:5px;overflow:hidden}
+.jar-paper{width:22px;height:54px;border-radius:3px 3px 1px 1px;background:#f7e5bb;border:1px solid #d9c49f;transform:rotate(-9deg);box-shadow:0 2px 4px #755b4b22}
+.jar-paper:nth-child(2){height:68px;background:#f1d7d0;transform:rotate(7deg)}.jar-paper:nth-child(3){height:47px;background:#fff0d4;transform:rotate(14deg)}.jar-paper:nth-child(4){height:61px;background:#e9c9c2;transform:rotate(-17deg)}
+.jar-ribbon{position:absolute;bottom:1px;width:158px;height:12px;border-radius:50%;background:linear-gradient(90deg,#b77e7e,#e2b7aa,#a96f78);opacity:.8}
+.jar.shaking{animation:jarShake .75s ease-in-out}
+@keyframes jarShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg) translateX(-5px)}30%{transform:rotate(9deg) translateX(5px)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+.jar-draw{min-width:205px;margin:5px auto 12px}
+.jar-counter{font:11px 'DM Sans',sans-serif;letter-spacing:.08em;color:#98777a;margin:3px 0 14px}
+.jar-note-card{display:none;position:relative;max-width:410px;margin:14px auto 12px;padding:38px 23px 20px;background:repeating-linear-gradient(0deg,rgba(145,102,83,.045) 0,rgba(145,102,83,.045) 1px,transparent 1px,transparent 25px),#fff8ec;border:1px solid #e2cfc0;box-shadow:0 12px 28px rgba(95,61,61,.12);transform:rotate(-.5deg);animation:noteAppear .55s cubic-bezier(.2,.8,.2,1) both}
+.jar-note-card.visible{display:block}
+@keyframes noteAppear{from{opacity:0;transform:translateY(18px) rotate(3deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-.5deg) scale(1)}}
+.jar-note-label{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ae7b7c;margin-bottom:10px}
+.jar-note-text{font:20px/1.45 'Cormorant Garamond',serif;color:#60434a}
+.jar-small{font:12px 'DM Sans',sans-serif;color:#98777a;margin:0 auto 10px;max-width:360px}
+.jar-reset{background:transparent!important;color:#8c6269!important;border:1px solid #c9a5a2!important;padding:10px 17px!important;font-size:11px!important}
+@media(max-width:480px){#jarView{padding:28px 17px 34px;min-height:680px}#jarView .inner{max-width:100%}.jar-stage{height:235px}.jar-note-text{font-size:19px}.jar-note-card{padding:19px 17px}}
+
+.jar-title{margin:0 0 6px}
+.jar-round{font:10px 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#9a7477;margin:0 auto 3px}
+.jar-answer-label{display:block;text-align:left;font:10px 'DM Sans',sans-serif;letter-spacing:.08em;color:#98777a;margin:18px 0 7px}
+#jarAnswer{display:block;width:100%;min-height:84px;resize:vertical;border:1px solid #dfc9bd;border-radius:3px;background:#fffdf8;padding:11px;color:#60434a;font:16px/1.45 'Cormorant Garamond',serif;outline-color:#b77e7e}
+.jar-send{margin:10px auto 0;padding:12px 17px;letter-spacing:.12em}
+.jar-status{min-height:18px;font:11px/1.4 'DM Sans',sans-serif;color:#8c6269;margin:9px auto 0}
+.jar-note-card{width:100%}
+.jar-close{position:absolute;top:8px;right:10px;width:30px;height:30px;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#9b7478!important;font:25px/1 'Cormorant Garamond',serif!important;cursor:pointer;box-shadow:none!important}
+.jar-close:focus-visible{outline:2px solid #b77e7e;outline-offset:2px}
+@media(max-width:480px){.jar-note-card{padding:36px 17px 19px}}
+.admin-inner{max-width:520px}
+.admin-form{max-width:360px;margin:22px auto 8px;text-align:left}
+.admin-form label{display:block;font:10px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#98777a;margin:12px 0 6px}
+.admin-form input{width:100%;border:1px solid #dfc9bd;background:#fffdf8;border-radius:3px;padding:12px;font:15px 'DM Sans',sans-serif;color:#60434a}
+.admin-form button{display:block;margin:18px auto 0}
+.admin-results{max-height:48vh;overflow:auto;text-align:left;margin:18px auto;padding:5px}
+.admin-answer{background:#fffaf3;border:1px solid #eadbd2;padding:14px;margin:10px 0;box-shadow:0 4px 12px #60434a0b}
+.admin-answer strong{display:block;font:11px 'DM Sans',sans-serif;color:#80565d;margin-bottom:7px}
+.admin-answer p{font:17px/1.45 'Cormorant Garamond',serif;color:#60434a;white-space:pre-wrap;margin:0}
+.admin-answer time{display:block;font:9px 'DM Sans',sans-serif;color:#a58a83;margin-top:8px}
+@media(max-width:480px){#jarView,#adminView{padding:25px 17px 32px;min-height:680px}.jar-stage{height:210px}.jar-note-text{font-size:19px}}
+
+</style>
+</head>
+<body>
+<main>
+<section class="paper" id="opening">
+<span class="corner c1">❀</span><span class="corner c2">✿</span><span class="corner c3">✿</span><span class="corner c4">❀</span>
+<div class="inner">
+<div class="flower">♡</div>
+<div class="script">um pouco da nossa história...</div>
+<h1>71 dias<br><span>de nós.</span></h1>
+<p class="subtitle">E ainda tem tanta coisa bonita que eu quero viver com você.</p>
+<div class="divider">✧ ♡ ✧</div>
+<div class="label">até o nosso primeiro 2027</div>
+<div class="timer">
+<div class="unit"><span class="num" id="hours">--</span><small>horas</small></div><span class="colon">:</span>
+<div class="unit"><span class="num" id="minutes">--</span><small>minutos</small></div><span class="colon">:</span>
+<div class="unit"><span class="num" id="seconds">--</span><small>segundos</small></div>
+</div>
+<button id="start">começar &nbsp; ♡</button>
+</div>
+<div class="bottom">para a mulher da minha vida</div>
+
+</section>
+<section class="paper" id="next" style="display:none">
+<span class="corner c1">❀</span><span class="corner c2">✿</span><span class="corner c3">✿</span><span class="corner c4">❀</span>
+<div class="inner">
+<div class="script">antes de qualquer coisa...</div>
+<h2>Eu queria te trazer<br>até aqui.</h2>
+<p>Porque em 71 dias, mesmo de longe, você foi virando parte dos meus dias de um jeito tão bonito.</p>
+<button class="continue" id="continue">continuar ♡</button>
+<button class="secondary" id="back">voltar ao começo ♡</button>
+</div>
+</section>
+<section class="paper" id="inbox" style="display:none">
+<span class="corner c1">❀</span><span class="corner c2">✿</span><span class="corner c3">✿</span><span class="corner c4">❀</span>
+<div class="inner">
+<div class="flower">♡</div>
+<div class="script">tem uma coisinha esperando por você...</div>
+<h2 style="font-size:clamp(39px,7vw,56px);font-weight:400;line-height:1.02;color:var(--wine);margin:10px 0 12px">Você recebeu<br>5 mensagens.</h2>
+<p class="subtitle" style="margin:0 auto 22px">Cada uma guarda um pedacinho do que eu queria te dizer.</p>
+<div class="top">sua caixa de entrada</div>
+<div class="notice-list" id="noticeList"></div>
+<div class="inbox-hint" id="inboxHint">escolha uma mensagem para começar</div>
+<div class="inbox-progress"><span id="inboxBar"></span></div>
+</div>
+</section>
+<section class="paper" id="messageView" style="display:none">
+<span class="corner c1">❀</span><span class="corner c2">✿</span><span class="corner c3">✿</span><span class="corner c4">❀</span>
+<div class="inner">
+<div class="script">uma mensagem para você</div>
+<h2 id="messageTitle" style="font-size:clamp(30px,5.5vw,46px);font-weight:400;color:var(--wine);margin:10px 0;line-height:1.12">Mensagem 01</h2>
+<div class="message-card">
+<div class="message-head"><div class="notice-avatar">♡</div><div><strong>Rayssa</strong><small>agora mesmo</small></div></div>
+<div class="message-copy" id="messageCopy"></div>
+<div class="message-actions"><button class="secondary" id="messageBack">voltar</button><button id="messageNext">próxima ♡</button></div>
+</div>
+</div>
+</section>
+<section class="paper" id="endView" style="display:none">
+<span class="corner c1">❀</span><span class="corner c2">✿</span><span class="corner c3">✿</span><span class="corner c4">❀</span>
+<div class="inner">
+<div class="flower">♡</div><div class="script">e isso é só o começo...</div>
+<h2>Ainda tenho<br>muito pra te contar.</h2>
+<p>Obrigada por abrir cada uma delas. Nossa história continua daqui, vamos explorar um pouco mais. ♡</p>
+<button id="goReasons">descobrir mais ♡</button>
+</div>
+</section>
+<section class="paper" id="reasonsView" style="display:none">
+<span class="corner c1">❀</span><span class="corner c2">✿</span><span class="corner c3">✿</span><span class="corner c4">❀</span>
+<div class="inner">
+<div class="flower">♡</div>
+<div class="script">uma lista que nunca teria fim...</div>
+<h2 class="reasons-title">10 coisas que<br>eu amo em você</h2>
+
+<div class="reason-progress"><span id="reasonCount">0 de 10 descobertos</span><span class="reason-progress-track"><span id="reasonBar"></span></span><span>♡</span></div>
+<div class="reason-grid" id="reasonGrid"></div>
+<div class="reasons-ending" id="reasonsEnding">E mesmo depois de tudo isso, ainda existem infinitos motivos. ♡</div>
+<div class="reason-actions"><button class="secondary" id="reasonsBack">voltar às mensagens</button><button id="reasonsReplay" style="display:none">ler de novo ♡</button><button id="whyStart">meus 10 porquês ♡</button></div>
+</div>
+</section>
+
+<section class="paper" id="whyIntroView" style="display:none">
+<span class="intro-petal p1">✿</span><span class="intro-petal p2">♡</span><span class="intro-petal p3">✧</span><span class="intro-petal p4">✿</span><span class="intro-petal p5">♡</span>
+<span class="intro-thorn left">❧</span><span class="intro-thorn right">❧</span>
+<div class="inner">
+ <div class="intro-ornament">♡</div>
+ <div class="intro-kicker">um capítulo só nosso · II</div>
+ <div class="intro-script">e se eu te contasse...</div>
+ <h2 class="intro-heading">10 porquês<br><em>de você.</em></h2>
+ <div class="intro-divider"></div>
+ <p class="intro-note">Dez pequenas razões guardadas aqui. E todas elas começam em você.</p>
+ <button type="button" id="whyIntroStart">abrir meu diário ♡</button>
+</div>
+</section>
+
+<section class="paper" id="whyView" style="display:none">
+<span class="corner c1">✧</span><span class="corner c2">♡</span><span class="corner c3">✧</span><span class="corner c4">♡</span>
+<div class="inner">
+<div class="why-book" id="whyBook">
+ <div class="why-page-number" id="whyNumber">PORQUÊ 01 · 10</div>
+ <div><div class="why-scroll-wrap"><div class="why-copy" id="whyCopy">Porque, mesmo nos dias comuns, você consegue fazer tudo parecer um pouco mais especial.</div><div class="why-scroll-indicator" id="whyScrollIndicator" aria-hidden="true"><span class="why-scroll-thumb" id="whyScrollThumb"></span></div></div><div class="why-scroll-hint" id="whyScrollHint">↓ role para continuar lendo ↓</div><div class="why-rule"></div></div>
+</div>
+<div class="why-progress" id="whyProgress">01 / 10 · diário de nós</div>
+<div class="why-controls"><button type="button" id="whyPrev" disabled>← anterior</button><button type="button" class="why-next" id="whyNext">próximo porquê →</button></div>
+<button type="button" class="why-back" id="whyBack">voltar aos bilhetes ♡</button>
+</div>
+</section>
+
+
+<section class="paper" id="jarView" style="display:none">
+ <span class="corner c1">❀</span><span class="corner c2">♡</span><span class="corner c3">✧</span><span class="corner c4">❀</span>
+ <div class="inner">
+  <h2 class="jar-title">Potinho de Momentos</h2>
+  <div class="jar-stage" aria-label="Um potinho de vidro cheio de bilhetes">
+   <div class="jar-glow"></div>
+   <div class="jar" id="momentJar"><div class="jar-notes"><span class="jar-paper"></span><span class="jar-paper"></span><span class="jar-paper"></span><span class="jar-paper"></span></div></div>
+   <div class="jar-ribbon"></div>
+  </div>
+  <button type="button" class="jar-draw" id="drawMoment">tirar um bilhetinho ♡</button>
+  <div class="jar-counter" id="jarCounter">15 bilhetinhos no potinho</div>
+  <div class="jar-note-card" id="jarNoteCard" aria-live="polite">
+   <button type="button" class="jar-close" id="closeJarNote" aria-label="Fechar bilhetinho">×</button>
+   <div class="jar-note-label" id="jarNoteLabel">um bilhete para você</div>
+   <div class="jar-note-text" id="jarNoteText"></div>
+   <label class="jar-answer-label" for="jarAnswer">se quiser, deixa sua resposta aqui ♡</label>
+   <textarea id="jarAnswer" maxlength="5000" placeholder="Pode deixar em branco..." rows="3"></textarea>
+   <button type="button" class="jar-send" id="sendJarAnswer">guardar minha resposta ♡</button>
+   <p class="jar-status" id="jarStatus" role="status"></p>
+  </div>
+  <p class="jar-small" id="jarSmall">Um bilhetinho de cada vez. ♡</p>
+  <button type="button" class="jar-reset" id="resetJar" style="display:none">embaralhar os próximos cinco ↻</button>
+  <button type="button" class="jar-reset" id="jarBack" style="margin-left:6px">voltar ao diário</button>
+ </div>
+</section>
+
+<section class="paper" id="adminView" style="display:none">
+ <span class="corner c1">❀</span><span class="corner c2">♡</span><span class="corner c3">✧</span><span class="corner c4">❀</span>
+ <div class="inner admin-inner">
+  <div class="jar-kicker">um cantinho só seu</div>
+  <h2 class="jar-title">Respostas aos bilhetes</h2>
+  <p class="jar-description">Entre com o e-mail e a senha da sua conta do presente para ler o que ficou guardado.</p>
+  <form id="adminLogin" class="admin-form">
+   <label for="adminEmail">seu e-mail</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="seu e-mail">
+   <label for="adminPassword">sua senha</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="senha da sua conta">
+   <button type="submit" id="adminLoginButton">entrar ♡</button>
+  </form>
+  <p class="jar-status" id="adminStatus" role="status"></p>
+  <div id="adminResults" class="admin-results" style="display:none"></div>
+  <button type="button" class="jar-reset" id="adminLogout" style="display:none">sair da área privada</button>
+  <button type="button" class="jar-reset" id="adminBack">voltar ao presente</button>
+ </div>
+</section>
+
+</main>
+<script>
+const target=new Date('2027-01-01T00:00:00-03:00').getTime();
+const el=id=>document.getElementById(id);
+function tick(){
+ const d=Math.max(0,target-Date.now());
+ if(!d){el('hours').textContent=el('minutes').textContent=el('seconds').textContent='00';return;}
+ el('hours').textContent=String(Math.floor(d/3600000)).padStart(2,'0');
+ el('minutes').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+ el('seconds').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+const pages=['opening','next','inbox','messageView','endView','reasonsView','whyIntroView','whyView','jarView','adminView'];
+function showPage(id){pages.forEach(p=>{el(p).style.display=p===id?'flex':'none';});try{window.scrollTo(0,0);}catch(e){document.documentElement.scrollTop=0;document.body.scrollTop=0;}}
+el('start').onclick=()=>showPage('next');
+el('back').onclick=()=>showPage('opening');
+el('continue').onclick=()=>showPage('inbox');
+
+const messages=[
+ {title:'Eu te amo. Você é o meu caminho, e você sempre vai ser o meu caminho.',text:'Você bagunçou tudo o que eu achava que sabia sobre ficar inteira. Não é sobre ser perfeita ou não, é sobre o fato de que, quando tudo parece pesado, eu olho para você e não tenho dúvida nenhuma. Se eu tiver que recomeçar mil vezes, eu ainda vou procurar você no meio de todo aquele barulho. Você é o meu norte, o meu risco, a parte mais real de mim. Eu te quero por inteira, não existe metade quando é você, nos dias fáceis e nos que desmontam a gente. Você sempre será o meu ponto de conforto, o lar para onde eu sempre vou querer voltar.'},
+ {title:'eu não consigo imaginar nada que eu não goste em você',text:'Eu não me apaixonei pela versão mais fácil de você, nem pelo recorte perfeito que caberia numa foto. Eu me apaixonei por tudo, inclusive pelo que assusta, pelo que te deixa calada, pelas suas defesas e pelo que faz a gente esbarrar uma na outra às vezes. Eu sou intensa demais pra amar só o que é bonito ou cômodo, se eu te quisesse pela metade, nem seria amor, seria só conveniência. Se alguém me oferecesse o botão de apagar qualquer pedaço da nossa história para não sentir o peso, o atrito ou a saudade que me queima, eu não apagaria nada. Quero ficar nos dias em que a gente se entende no olhar e também nos dias em que o silêncio pesa, em que a gente precisa engolir o orgulho, parar e escolher ficar de novo. Você é a única pessoa pra quem eu não quero esconder nada, nem as minhas falhas, nem o quanto eu dependo de você pra continuar inteira.'},
+ {title:'o amor é a única coisa que transcende o tempo e o espaço',text:'Eu nunca achei que fosse precisar de física pra entender o que acontece quando você tá por perto. Não é nem aquela coisa bonita de "mudar minha órbita", é mais prosaico e mais teimoso, eu posso estar no meio de um dia qualquer, cansada, sem cabeça, e o seu nome atravessa isso como se a distância não servisse pra nada. Às vezes eu fico pensando se a gente não cria um jeito próprio de se achar mesmo quando tá tudo fora de hora, não por destino, mas porque eu simplesmente não consigo me desligar de você. E o mais louco é que eu não preciso provar isso pra ninguém, nem transformar em um discurso, só sei que, onde quer que eu esteja, uma parte de mim já tá puxando conversa com você.'},
+ {title:'o que se repete até fazer sentido',text:'Às vezes eu fico pensando se a gente já se reconhecia antes mesmo de ter nome pra isso. Não num papo místico de destino pronto, mas nesse encaixe meio teimoso de duas cabeças que acabam se achando de novo, não importa o cenário. É bonito demais ter alguém que vira a sua resposta favorita.'},
+ {title:'a coragem de dizer o que sente antes que passe',text:'Eu decidi parar de guardar o que eu sinto como se fosse um segredo perigoso. Você mudou o jeito como eu enxergo os detalhes do dia, e eu não quero mais esperar o momento "certo" pra te dizer isso. Eu te quero na minha vida de forma aberta, assumida, sem disfarce, eu gosto da sua presença, eu gosto do que você desperta em mim, e eu não tenho medo nenhum de admitir que você virou uma das melhores escolhas que eu já fiz.'}
+];
+let opened=new Set(),current=0;
+function renderNotices(){
+ const list=el('noticeList');list.innerHTML='';
+ messages.forEach((m,i)=>{
+  const item=document.createElement('button');
+  item.type='button';item.className='notice'+(opened.has(i)?' read':'');
+  item.innerHTML='<span class="notice-avatar">♡</span><span class="notice-body"><span class="notice-title">'+m.title+'</span></span><span class="notice-time">'+(opened.has(i)?'lida':'agora')+'</span><span class="notice-dot"></span>';
+  item.onclick=()=>openMessage(i);list.appendChild(item);
+ });
+ el('inboxBar').style.width=(opened.size/5*100)+'%';
+ el('inboxHint').textContent=opened.size===5?'você abriu todas as mensagens ♡':opened.size+' de 5 mensagens abertas';
+}
+function openMessage(i){
+ current=i;opened.add(i);el('messageTitle').textContent=messages[i].title;
+ el('messageCopy').textContent=messages[i].text;
+ el('messageNext').textContent=i===4?'terminar ♡':'próxima ♡';
+ renderNotices();showPage('messageView');
+}
+el('messageBack').onclick=()=>showPage('inbox');
+el('messageNext').onclick=()=>{
+ if(current===4){showPage('endView');return;}
+ let next=current+1;while(next<5&&opened.has(next))next++;
+ if(next<5)openMessage(next);else showPage('endView');
+};
+el('goReasons').onclick=()=>showPage('reasonsView');
+el('reasonsBack').onclick=()=>showPage('inbox');
+el('reasonsReplay').onclick=()=>{document.querySelectorAll('.love-card').forEach(c=>c.classList.remove('flipped'));reasonOpened.clear();updateReasonProgress();};
+const sampleReasons=[
+ 'Os seus olhos que me intimidam e me prendem ao mesmo tempo.',
+ 'O seu jeito de chegar, leve, inteira.',
+ 'A sua voz quando fala devagar.',
+ 'A sua risada solta.',
+ 'O seu ciúme quando ele aparece sem filtro.',
+ 'Os microdetalhes que você repara e que quase ninguém vê.',
+ 'A mistura de firmeza e doçura que você carrega.',
+ 'O seu ritmo próprio, até quando você tá emburrada ou distante.',
+ 'A sua autenticidade, o fato de você ser muito você em qualquer cenário.',
+ 'Tudo em você, o que brilha fácil e o que é mais difícil de lidar.'
+];
+const reasonOpened=new Set();
+function updateReasonProgress(){
+ const count=reasonOpened.size;
+ el('reasonCount').textContent=count+' de 10 descobertos';
+ el('reasonBar').style.width=(count*10)+'%';
+ if(count===10){el('reasonsEnding').style.display='block';el('reasonsReplay').style.display='inline-block';}
+ else{el('reasonsEnding').style.display='none';el('reasonsReplay').style.display='none';}
+}
+function renderReasonCards(){
+ const grid=el('reasonGrid');grid.innerHTML='';
+ sampleReasons.forEach((reason,i)=>{
+  const card=document.createElement('button');card.type='button';card.className='love-card';
+  card.setAttribute('aria-label','Bilhete '+(i+1)+', toque para revelar');
+  card.innerHTML='<span class="love-card-inner"><span class="love-card-face love-card-front"><span class="card-number">BILHETE '+String(i+1).padStart(2,'0')+'</span><span class="card-heart">♡</span><span class="card-prompt">toque para abrir</span></span><span class="love-card-face love-card-back"><span class="card-reveal"></span><span class="card-tap">♡</span></span></span>';
+  card.querySelector('.card-reveal').textContent=reason;
+  card.addEventListener('click',()=>{
+   card.classList.toggle('flipped');
+   if(card.classList.contains('flipped'))reasonOpened.add(i);else reasonOpened.delete(i);
+   updateReasonProgress();
+  });
+  grid.appendChild(card);
+ });
+}
+
+const whySamples=[
+`Eu fiquei muito tempo olhando para essa tela sem saber como começar a escrever isso para você. A verdade é que eu sempre tive uma relação meio complicada com palavras bonitas, porque parece que, quando a gente tenta deixar tudo muito arrumadinho, muito poético, acaba perdendo um pouco daquilo que realmente sente. E com você eu não quero parecer bonita ou ensaiada. Eu só quero ser honesta, do jeitinho torto que eu realmente sou kkkkkkk.
+
+As pessoas gostam de colocar rótulos em tudo, né? Querem que a gente explique exatamente o que é, como começou, para onde vai e o que espera disso tudo. Mas, sendo sincera, eu ainda não sei encontrar uma definição que faça jus ao que sinto por você. E acho que, pela primeira vez, não estou tão preocupada em encontrar uma. Gosto de descobrir o que a gente é enquanto vivemos isso, sem precisar apressar as coisas ou encaixar nossos sentimentos em alguma definição pronta.
+
+O que eu sei é que você chegou de um jeito que eu não esperava e, aos poucos, foi se tornando uma das partes mais bonitas dos meus dias. Quando sinto, sinto de verdade, até transbordar. E acho que foi isso que me assustou um pouquinho no começo, perceber que alguém estava conseguindo chegar tão perto de um espaço meu que eu costumava manter trancado a sete chaves.
+
+Eu ainda não te vi pessoalmente, ainda não pude te abraçar ou olhar nos seus olhos enquanto conversamos, mas, de alguma forma, você já se tornou uma presença muito especial na minha vida. E talvez seja justamente isso que eu queira te mostrar nessas páginas. Mesmo sem saber exatamente como chamar tudo isso, eu sei o quanto gosto de ter você aqui.`,
+`Às vezes eu canso de mim mesma, das minhas inseguranças, das mil coisas que consigo imaginar na minha cabeça e daquele medo meio irracional de ser demais para alguém. Tenho dificuldade em acreditar que as pessoas possam conhecer minhas partes mais complicadas e ainda assim querer ficar por perto.
+
+E acho que uma das coisas mais bonitas que encontrei em você foi justamente a possibilidade de não precisar esconder essas partes o tempo inteiro.
+
+Você já me viu em dias em que minha cabeça parecia funcionar contra mim, quando fiquei quieta, estranha ou simplesmente não consegui explicar direito o que estava sentindo. E, nesses momentos, você me mostrou que nem tudo precisa ser resolvido com pressa e que nem sempre preciso fingir estar bem.
+
+Você não tem noção do tamanho do alívio que é poder conversar com alguém sem precisar editar cada pedacinho de mim antes de mostrar. Poder falar sobre o que me incomoda, dividir meus pensamentos mais aleatórios e até admitir quando estou tendo um daqueles dias em que nem eu mesma me entendo.
+
+E eu espero que você também sinta isso comigo. Que nunca precise fingir ser mais forte, mais tranquila ou mais fácil de entender do que realmente é. Quero que você saiba que também existe espaço para os seus dias difíceis, suas confusões e suas partes que nem sempre são tão bonitas.
+
+Obrigada por me fazer sentir que posso ser eu. É uma sensação que eu valorizo muito.`,
+`É muito doido parar para pensar que a gente nunca se viu pessoalmente, porque, às vezes, tenho a sensação de que conheço tantos pedacinhos seus que até esqueço que ainda existem tantas coisas esperando para serem descobertas.
+
+A gente foi se conhecendo nas conversas longas, nos áudios, nas histórias aleatórias, nas reclamações sobre o dia e nas pequenas coisas que talvez parecessem insignificantes para qualquer outra pessoa.
+
+Eu reparo em muita coisa em você, Rafa. É uma mania minha, talvez por causa da forma como funciono, mas presto atenção nos detalhes mínimos. Noto quando seu jeito de digitar muda, quando você está cansada e tenta disfarçar, quando alguma coisa boba te deixa animada ou quando você começa a falar sobre algo que realmente gosta. Adoro conhecer esses pequenos detalhes que fazem você ser você.
+
+E tem uma coisa especialmente bonita nisso tudo, mesmo antes de poder conhecer seu abraço, seu cheiro ou a maneira como você sorri pessoalmente, eu já encontrei tantas coisas em você pelas quais gosto de ficar.
+
+Não quero dizer que já conheço absolutamente tudo sobre você, porque sei que ainda temos um mundo inteiro de descobertas pela frente. Mas gosto de pensar que já conheço uma parte muito bonita, aquela que você me permite enxergar todos os dias.
+
+E quando finalmente chegar o momento de estarmos frente a frente, acho que vai ser uma sensação muito engraçada e bonita ao mesmo tempo. Porque não vai ser simplesmente conhecer alguém novo. Vai ser finalmente poder abraçar alguém que, de tantas maneiras, já se tornou familiar para mim.`,
+`Eu queria que essa página fosse um pouquinho diferente das outras, porque seria injusto escrever sobre tudo o que gosto em ter você na minha vida e fingir que a distância nunca pesa.
+
+Tem dias em que eu queria muito poder diminuir esses quilômetros entre nós duas. Queria poder simplesmente aparecer aí, te abraçar quando você estivesse cansada, fazer companhia sem precisar depender de uma tela e até dividir aqueles silêncios confortáveis em que ninguém precisa dizer absolutamente nada.
+
+Às vezes, quando você não está bem, fico com aquela vontade enorme de fazer alguma coisa, de encontrar uma maneira de deixar seu dia um pouquinho mais leve. E é frustrante perceber que nem sempre consigo fazer isso da maneira que gostaria. Existem abraços que eu queria muito te dar e momentos em que tudo o que eu queria era estar fisicamente por perto.
+
+Mas sabe, mesmo com essa distância toda, a gente encontra maneiras de participar da vida uma da outra. A gente consegue fazer companhia, dividir alegrias, reclamar das coisas, rir de besteiras e transformar um dia completamente comum em algo mais especial.
+
+Não vou romantizar a saudade e dizer que ela é maravilhosa, porque sinceramente? Queria muito não precisar sentir tanta falta de alguém que ainda nem pude abraçar.
+
+Mas, enquanto esse encontro não chega, gosto de saber que estamos construindo tantas lembranças de um jeito que é só nosso.
+
+E tenho muita vontade de descobrir como vai ser quando a distância finalmente deixar de ser parte da nossa história.`,
+`Eu adoro conversar com você. E não estou falando apenas daquelas conversas profundas, em que a gente acaba descobrindo alguma coisa nova sobre a outra ou falando sobre sentimentos que nem sabíamos explicar.
+
+Estou falando também das conversas completamente sem sentido, das idiotices que fazem a gente rir, dos assuntos que começam em um lugar e terminam em outro completamente diferente e daqueles momentos em que parece que nenhuma das duas tem absolutamente nada de útil para dizer kkkkkkk.
+
+Eu gosto de como você consegue fazer parte dos meus dias sem precisar que aconteça alguma coisa extraordinária. Às vezes, tudo o que eu preciso é saber como foi seu dia, ouvir alguma história sua ou simplesmente ficar conversando sobre qualquer besteira.
+
+Acho que existe uma beleza muito grande em encontrar alguém com quem até o cotidiano fica interessante. Alguém com quem você não precisa estar sempre procurando um assunto, planejando alguma coisa ou tentando tornar cada conversa especial.
+
+Porque, de alguma forma, até o comum fica especial quando é dividido com a pessoa certa.
+
+E eu espero que a gente nunca perca isso. Que continuemos tendo nossas conversas aleatórias, nossas brincadeiras, nossas pequenas implicâncias e todos esses momentos que talvez nunca pareçam grandes acontecimentos, mas que, para mim, já significam tanta coisa.
+
+No fim, acho que gosto tanto de conversar com você porque gosto de ter você do outro lado.`,
+`Saindo um pouquinho das partes mais profundas, preciso admitir uma coisa, você aparece nos meus pensamentos em momentos completamente aleatórios, e acho isso muito engraçado.
+
+Às vezes estou fazendo qualquer coisa, mexendo no celular, ouvindo música ou simplesmente existindo por aí, e, do nada, lembro de alguma coisa que você falou. Aí começo a sorrir sozinha igual uma idiota e nem tenho como explicar o motivo para quem estiver perto.
+
+Vejo um meme e penso que preciso mandar para você. Escuto uma música e fico imaginando se você gostaria dela. Acontece alguma coisa engraçada durante o dia e meu primeiro pensamento é que preciso contar para a Rafa.
+
+E não são só as coisas grandes. Na verdade, acho que são justamente os detalhes mais bobos que me fazem perceber o quanto você se tornou presente na minha rotina.
+
+É como se, aos poucos, eu tivesse começado a guardar pequenos espaços do meu dia para compartilhar com você. Coisas que antes simplesmente aconteceriam e passariam, mas que agora ganham uma vontade extra de serem contadas porque sei que posso dividir com você.
+
+É engraçado como alguém que não está no mesmo quarto que eu consegue estar tão presente em tantos momentos.
+
+E gosto disso. Gosto de lembrar de você sem precisar de um motivo específico. Gosto de ter histórias para te contar e de imaginar as suas reações às minhas besteiras.
+
+Você acabou se tornando uma daquelas pessoas para quem sempre tenho alguma coisa para dizer, mesmo quando não tenho absolutamente nada para contar.`,
+`Eu queria que você pudesse se enxergar por alguns instantes da maneira como eu te enxergo. Acho que ficaria um pouquinho mais fácil entender por que falo tantas coisas bonitas sobre você e por que tenho tanta vontade de te lembrar do quanto é incrível.
+
+Às vezes fico te acompanhando na sua rotina, ouvindo você falar sobre as coisas que te estressam, sobre os problemas que aparecem e sobre os dias em que tudo parece exigir mais de você do que deveria. E, mesmo quando você não percebe, eu vejo muita coisa bonita na pessoa que existe por trás de tudo isso.
+
+Vejo sua força, sua personalidade, seu jeito de se importar e até essas pequenas características suas que talvez você nem considere especiais. Admiro a maneira como você enfrenta as coisas, como demonstra carinho e como consegue ser você mesma, com todas as suas particularidades.
+
+E não quero que você pense que precisa estar bem, ser forte ou dar conta de tudo. Você não precisa conquistar nada extraordinário para ser alguém especial aos meus olhos, você é especial e merece conquistar milhares de coisas boas. Até nos dias em que você está cansada, irritada, sem paciência ou simplesmente querendo ficar quietinha, continua sendo você. E eu gosto de conhecer todas essas versões.
+
+Tenho orgulho de acompanhar seus passos, mesmo que de longe, e espero que você nunca se esqueça de reconhecer as coisas boas que existem em você.
+
+Porque, além de gostar muito de como você me faz sentir, gosto muito da pessoa que você é.`,
+`Eu também preciso admitir que, às vezes, sentir tanto por alguém me assusta um pouquinho. Não porque exista algo de errado com você ou com o que estamos construindo, mas porque nem sempre sei lidar muito bem com a intensidade dos meus próprios sentimentos.
+
+Tenho medo de deixar minhas inseguranças falarem mais alto, de interpretar alguma coisa da maneira errada ou de acabar transformando um momento simples em uma preocupação desnecessária.
+
+Mas existe uma coisa que venho tentando aprender, gostar de alguém também significa entender que não posso deixar todos os meus medos decidirem por mim.
+
+Eu não quero que você precise medir cada palavra, tomar cuidado com cada atitude ou sentir que tem a responsabilidade de impedir que eu fique insegura. Quero aprender a conversar melhor, confiar mais e entender que nem todo silêncio significa alguma coisa ruim e nem todo dia diferente precisa ser motivo de preocupação.
+
+Quero cuidar daquilo que sinto, mas também quero cuidar da maneira como demonstro isso a você.
+
+Porque gosto muito do que estamos construindo e quero que seja uma experiência boa para nós duas. Quero que exista espaço para carinho, liberdade, sinceridade, tranquilidade e, principalmente, vontade de continuar descobrindo uma à outra.
+
+Você é muito especial para mim, Rafa. E acho que uma das formas mais bonitas de demonstrar isso é também querer aprender a gostar de você de uma maneira cada vez mais saudável e leve. ( leve = eu surtando internamente pq você não me chamou para ser sua duplinha no ff… ENFIM. )`,
+`Sabe uma coisa que percebi sobre mim depois que você chegou? Eu sempre fui muito boa em me preparar para o pior.
+
+Por causa de algumas experiências e de tudo aquilo que já senti, acabei criando o hábito de ficar sempre em alerta. Quando alguma coisa começa a dar certo, uma parte de mim já procura algum motivo para desconfiar. Quando estou feliz, às vezes aparece aquela vozinha inconveniente perguntando quanto tempo isso vai durar.
+
+É como se eu tivesse aprendido a esperar uma decepção antes mesmo de ter motivos para acreditar que ela viria.
+
+E, com você, estou tentando fazer diferente.
+
+Não significa que todos os meus medos desapareceram ou que, de repente, virei a pessoa mais tranquila do mundo. Infelizmente, minha cabeça continua tendo umas ideias bem questionáveis de vez em quando kkkkkkk.
+
+Mas tenho percebido que posso simplesmente aproveitar as coisas boas enquanto elas acontecem. Posso gostar de conversar com você sem ficar procurando um problema escondido. Posso sentir saudade, demonstrar carinho, ficar feliz com uma mensagem sua e permitir que esses momentos sejam exatamente o que são: momentos bons.
+
+Você me fez perceber que nem tudo precisa ser vivido com medo do que pode dar errado. Que também existe espaço para a expectativa boa, para a curiosidade, para a felicidade e para a vontade de descobrir o que vem depois.
+
+E eu gosto muito dessa versão de mim que está aprendendo a não fugir das coisas bonitas só porque elas são importantes.
+
+Não sei exatamente o que o futuro reserva para nós duas, mas sei que gosto de viver o presente com você. E, por enquanto, isso já me faz muito feliz.`,
+`Cheguei à última página e, sinceramente, ainda sinto que ficou um mundo inteiro de coisas que não consegui colocar aqui. É engraçado, porque passei tanto tempo tentando encontrar as palavras certas e agora percebo que dez páginas ainda são pouco para falar sobre você e sobre mim.
+
+Mas acho que existe uma coisa que eu gostaria muito que você levasse consigo depois de ler tudo isso: você é muito querida. Não apenas pelo que faz por mim, não apenas pelos momentos que compartilhamos ou pela maneira como me trata, mas simplesmente por ser quem você é.
+
+Gosto de ter você nos meus dias, gosto de conhecer seus pensamentos, suas manias, suas histórias e até as pequenas coisas que você provavelmente nem imagina que eu guardo na memória. Gosto de descobrir novos pedacinhos seus e de pensar em todos aqueles que ainda vou conhecer.
+
+Se um dia você esquecer o quanto é especial, espero que se lembre destas páginas. Não como uma obrigação de sentir exatamente a mesma coisa ou de corresponder a cada palavra, mas como um pedacinho sincero do carinho que tenho por você.
+
+Eu não sei escrever promessas perfeitas, nem prever tudo o que ainda vai acontecer. Mas sei que, hoje, existe alguém aqui que fica genuinamente feliz por ter encontrado você.
+
+Obrigada pelas conversas, pelas risadas, pela paciência, pelos momentos compartilhados e por todas as pequenas coisas que talvez você nem perceba que fazem diferença.
+
+Obrigada por ser a Rafa que eu tive a sorte de conhecer.
+
+E, se pudesse escolher uma última coisa para escrever antes de fechar essas páginas, seria simplesmente:
+Eu gosto muito de você. De conhecer você, de descobrir você e de ter você na minha vida. E espero que ainda tenhamos muitas páginas, muitas histórias e muitos motivos para sorrir juntas.
+
+Com todo o carinho que existe aqui dentro,
+Fran. ❤️`
+];
+let whyIndex=0;
+function playPageSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext; if(!AudioCtx)return;
+  const ctx=new AudioCtx(),duration=.22,frames=Math.floor(ctx.sampleRate*duration);
+  const buffer=ctx.createBuffer(1,frames,ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<frames;i++){const fade=Math.pow(1-i/frames,1.7);data[i]=(Math.random()*2-1)*fade*.22;}
+  const source=ctx.createBufferSource();source.buffer=buffer;
+  const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1050;filter.Q.value=.55;
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+  source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start();source.onended=()=>ctx.close();
+ }catch(e){}
+}
+function updateWhyScrollIndicator(){
+ const copy=el('whyCopy'), rail=el('whyScrollIndicator'), thumb=el('whyScrollThumb'), hint=el('whyScrollHint');
+ const overflow=copy.scrollHeight>copy.clientHeight+3;
+ rail.classList.toggle('visible',overflow); hint.style.display=overflow?'block':'none';
+ if(!overflow){thumb.style.top='0px';return;}
+ const track=Math.max(1,rail.clientHeight-thumb.offsetHeight);
+ const maxScroll=Math.max(1,copy.scrollHeight-copy.clientHeight);
+ thumb.style.top=(copy.scrollTop/maxScroll*track)+'px';
+}
+el('whyCopy').addEventListener('scroll',updateWhyScrollIndicator,{passive:true});
+function renderWhy(direction){
+ playPageSound();
+ const book=el('whyBook');
+ book.classList.remove('turn-next','turn-prev');
+ el('whyNumber').textContent='PORQUÊ '+String(whyIndex+1).padStart(2,'0')+' · 10';
+ el('whyCopy').textContent=whySamples[whyIndex];
+ el('whyCopy').scrollTop=0;
+ requestAnimationFrame(updateWhyScrollIndicator);
+ el('whyProgress').textContent=String(whyIndex+1).padStart(2,'0')+' / 10';
+ el('whyPrev').disabled=whyIndex===0;
+ el('whyNext').disabled=false;
+ el('whyNext').textContent=whyIndex===9?'abrir o potinho de momentos ♡':'próximo porquê →';
+ void book.offsetWidth;
+ book.classList.add(direction==='prev'?'turn-prev':'turn-next');
+}
+el('whyStart').onclick=()=>showPage('whyIntroView');
+el('whyIntroStart').onclick=()=>{whyIndex=0;renderWhy('next');showPage('whyView');};
+el('whyPrev').onclick=()=>{if(whyIndex>0){whyIndex--;renderWhy('prev');}};
+el('whyNext').onclick=()=>{if(whyIndex<9){whyIndex++;renderWhy('next');}else{showPage('jarView');}};
+el('whyBack').onclick=()=>showPage('reasonsView');
+
+
+const SUPABASE_URL='https://uaduipyvthgtcpjsqfup.supabase.co';
+const SUPABASE_PUBLIC_KEY='sb_publishable_r6q4SBkWP2eMq-EGIYDUGw_DyZiSt5n';
+const momentNotes=[
+ {title:'um áudio pertinho',text:'Me manda um áudio dizendo uma coisa que você queria que eu estivesse ouvindo bem pertinho de você.'},
+ {title:'nossa trilha sonora',text:'Escolhe uma música para ser a trilha sonora de um momento nosso. Depois me conta por que escolheu ela.'},
+ {title:'uma vontade',text:'Qual é uma coisinha simples que você está louca para fazer comigo quando estivermos juntinhas?'},
+ {title:'missão: me fazer rir',text:'Hoje você tem uma missão: me arrancar uma risada. Vale qualquer método, inclusive os duvidosos. KKKK'},
+ {title:'uma tarde só nossa',text:'Imagine que temos uma tarde inteira só nossa. O que você escolheria fazer primeiro?'},
+ {title:'me conta um segredo pequeno',text:'Me conta uma coisa pequena sobre você que talvez eu ainda não tenha descoberto.'},
+ {title:'vale um beijo',text:'Esse bilhete vale um beijo demorado. Guarde para quando a gente finalmente puder trocar esse beijo.'},
+ {title:'um momento para reviver',text:'Se a gente pudesse reviver um único momento desses 71 dias, qual você escolheria?'},
+ {title:'uma lembrança',text:'Qual conversa nossa já te fez sorrir sozinha quando lembrou dela depois?'},
+ {title:'três palavras',text:'Me descreve nosso primeiro encontro usando apenas três palavras. Quero ver o que vem daí.'},
+ {title:'um lugar no mapa',text:'Escolhe um lugar que você gostaria muito de conhecer comigo. Nosso potinho também guarda planos.'},
+ {title:'um carinho',text:'Pausa tudo por alguns segundos e lembra que existe alguém aqui torcendo pelo seu sorriso. Oi, sou eu. ♡'},
+ {title:'um encontro inventado',text:'Inventa um encontro perfeito para nós duas, com começo, meio e uma pequena surpresa.'},
+ {title:'pergunta inesperada',text:'Qual é uma pergunta que você sempre quis me fazer, mas ainda não encontrou um jeito de encaixar?'},
+ {title:'promessa de futuro',text:'Completa do seu jeito: quando a distância deixar de ser um problema, a primeira coisa que eu quero fazer com você é…'}
+];
+let remainingMomentNotes=[...momentNotes],momentDrawn=0,jarRound=1,currentJarTicket=null,jarSaving=false;
+function shuffleRemainingNotes(){for(let i=remainingMomentNotes.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[remainingMomentNotes[i],remainingMomentNotes[j]]=[remainingMomentNotes[j],remainingMomentNotes[i]];}}
+shuffleRemainingNotes();
+function updateJarCounter(){
+ const left=remainingMomentNotes.length;
+ el('jarCounter').textContent=`${left} de 15 bilhetinhos ainda no potinho`;
+
+}
+function resetJarCard(){el('jarNoteCard').classList.remove('visible');el('jarAnswer').value='';el('jarStatus').textContent='';currentJarTicket=null;}
+el('drawMoment').onclick=()=>{
+ if(!remainingMomentNotes.length)return;
+ const jar=el('momentJar'),button=el('drawMoment');button.disabled=true;
+ jar.classList.remove('shaking');void jar.offsetWidth;jar.classList.add('shaking');
+ window.setTimeout(()=>{
+  const note=remainingMomentNotes.shift();momentDrawn++;currentJarTicket=note;
+  el('jarNoteText').textContent=note.text;el('jarNoteLabel').textContent=`bilhetinho ${String(momentDrawn).padStart(2,'0')} · ${note.title}`;
+  resetJarCard();currentJarTicket=note;el('jarNoteText').textContent=note.text;el('jarNoteLabel').textContent=`bilhetinho ${String(momentDrawn).padStart(2,'0')} · ${note.title}`;
+  el('jarNoteCard').classList.add('visible');
+  button.style.display='none';
+  const left=remainingMomentNotes.length;
+  el('jarSmall').textContent='';
+  if(momentDrawn%5===0 && left>0){button.style.display='none';el('resetJar').style.display='inline-block';el('resetJar').textContent=`embaralhar a rodada ${jarRound+1} ↻`;}
+  else if(!left){button.style.display='none';el('resetJar').style.display='none';el('jarSmall').textContent='Os quinze bilhetinhos encontraram você. Obrigada por brincar comigo. ♡';}
+  else{button.disabled=false;button.textContent='tirar outro bilhetinho ♡';el('resetJar').style.display='none';}
+  updateJarCounter();
+ },720);
+};
+el('resetJar').onclick=()=>{
+ shuffleRemainingNotes();jarRound++;el('resetJar').style.display='none';el('drawMoment').style.display='inline-block';el('drawMoment').disabled=false;el('drawMoment').textContent='tirar um bilhetinho ♡';
+ el('jarSmall').textContent='';updateJarCounter();
+};
+el('closeJarNote').onclick=()=>{
+ if(jarSaving)return;
+ resetJarCard();
+ const draw=el('drawMoment');
+ if(remainingMomentNotes.length){
+  if(momentDrawn>0 && momentDrawn%5===0){draw.style.display='none';el('resetJar').style.display='inline-block';}
+  else{draw.style.display='inline-block';draw.disabled=false;draw.textContent='tirar outro bilhetinho ♡';el('resetJar').style.display='none';}
+ }else{draw.style.display='none';el('resetJar').style.display='none';el('jarSmall').textContent='Os quinze bilhetinhos encontraram você. Obrigada por brincar comigo. ♡';}
+};
+el('jarBack').onclick=()=>showPage('whyView');
+
+async function submitJarAnswer(){
+ const answer=el('jarAnswer').value.trim();
+ if(!currentJarTicket){el('jarStatus').textContent='Tire um bilhetinho primeiro. ♡';return;}
+ if(!answer){el('jarStatus').textContent='Escreva sua resposta antes de guardar. ♡';return;}
+ if(jarSaving)return;
+ jarSaving=true;el('sendJarAnswer').disabled=true;el('jarStatus').textContent='guardando sua resposta…';
+ try{
+  const response=await fetch(`${SUPABASE_URL}/rest/v1/jar_responses`,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':`Bearer ${SUPABASE_PUBLIC_KEY}`,'Prefer':'return=minimal'},body:JSON.stringify({ticket_number:momentNotes.indexOf(currentJarTicket)+1,ticket_title:currentJarTicket.title,answer})});
+  if(!response.ok){const detail=await response.text();throw new Error(detail||'Não foi possível guardar a resposta.');}
+  el('jarStatus').textContent='Sua resposta foi guardada com carinho. ♡';el('jarAnswer').value='';
+ }catch(err){el('jarStatus').textContent='Não consegui guardar agora. Confira sua conexão e tente novamente.';console.error('Supabase submission error',err);}
+ finally{jarSaving=false;el('sendJarAnswer').disabled=false;}
+}
+el('sendJarAnswer').onclick=submitJarAnswer;
+
+let adminAccessToken=null;
+function setAdminMessage(message){el('adminStatus').textContent=message;}
+el('adminLogin').addEventListener('submit',async event=>{
+ event.preventDefault();const button=el('adminLoginButton');button.disabled=true;setAdminMessage('verificando seu acesso…');
+ try{
+  const response=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY},body:JSON.stringify({email:el('adminEmail').value.trim(),password:el('adminPassword').value})});
+  const data=await response.json();if(!response.ok||!data.access_token)throw new Error(data.msg||data.message||'E-mail ou senha incorretos.');
+  adminAccessToken=data.access_token;el('adminLogin').style.display='none';el('adminLogout').style.display='inline-block';await loadAdminResponses();
+ }catch(err){setAdminMessage(err.message||'Não foi possível entrar.');}finally{button.disabled=false;}
+});
+async function loadAdminResponses(){
+ setAdminMessage('carregando respostas…');
+ try{
+  const response=await fetch(`${SUPABASE_URL}/rest/v1/jar_responses?select=id,ticket_number,ticket_title,answer,created_at&order=created_at.desc`,{headers:{'apikey':SUPABASE_PUBLIC_KEY,'Authorization':`Bearer ${adminAccessToken}`}});
+  const data=await response.json();if(!response.ok)throw new Error(data.message||'Não foi possível carregar as respostas.');
+  const area=el('adminResults');area.innerHTML='';area.style.display='block';
+  if(!data.length){area.innerHTML='<p class="jar-small">Ainda não chegaram respostas. ♡</p>';}
+  data.forEach(item=>{const card=document.createElement('article');card.className='admin-answer';const title=document.createElement('strong');title.textContent=`Bilhete ${String(item.ticket_number).padStart(2,'0')} · ${item.ticket_title}`;const body=document.createElement('p');body.textContent=item.answer;const time=document.createElement('time');time.textContent=new Date(item.created_at).toLocaleString('pt-BR');card.append(title,body,time);area.appendChild(card);});
+  setAdminMessage(`${data.length} resposta(s) encontrada(s). ♡`);
+ }catch(err){setAdminMessage(err.message||'Erro ao consultar as respostas.');}
+}
+el('adminLogout').onclick=()=>{adminAccessToken=null;el('adminLogin').reset();el('adminLogin').style.display='block';el('adminResults').style.display='none';el('adminResults').innerHTML='';el('adminLogout').style.display='none';setAdminMessage('Você saiu da área privada.');};
+el('adminBack').onclick=()=>showPage('opening');
+if(location.hash==='#respostas'){showPage('adminView');}
+const privateLink=el('privateAreaLink');if(privateLink){privateLink.addEventListener('click',event=>{event.preventDefault();history.replaceState(null,'','#respostas');showPage('adminView');});}
+updateJarCounter();
+
+renderReasonCards();updateReasonProgress();
+renderNotices();
+</script>
+<div class="spotify-dock">
+ <div class="player-panel" id="playerPanel">
+  <p class="player-heading" id="playerHeading">escolha uma música ♡</p>
+  <div class="track-list">
+   <button type="button" class="track-choice active" data-track="38sF2BcnEBIU4xcOLbye8t">música 1</button>
+   <button type="button" class="track-choice" data-track="0kVRf1PsgGElhXAyWm0Js3">música 2</button>
+   <button type="button" class="track-choice" data-track="6fPALIGFkjmlHKuiiZLRl6">música 3</button>
+  </div>
+  <iframe id="spotifyPlayer" title="Player de música do Spotify" src="https://open.spotify.com/embed/track/38sF2BcnEBIU4xcOLbye8t?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <a class="player-fallback" id="spotifyFallback" href="https://open.spotify.com/track/38sF2BcnEBIU4xcOLbye8t" target="_blank" rel="noopener noreferrer">abrir no Spotify ↗</a>
+ </div>
+ <button type="button" class="player-toggle" id="playerToggle" aria-expanded="false">♫ algumas músicas que me lembram você <span>＋</span></button>
+</div>
+<script>
+(function(){
+ const panel=document.getElementById('playerPanel');
+ const toggle=document.getElementById('playerToggle');
+ const player=document.getElementById('spotifyPlayer');
+ const fallback=document.getElementById('spotifyFallback');
+ const heading=document.getElementById('playerHeading');
+ const choices=[...document.querySelectorAll('.track-choice')];
+ toggle.addEventListener('click',()=>{
+  const open=!panel.classList.contains('open');
+  panel.classList.toggle('open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.innerHTML=open?'♫ algumas músicas que me lembram você <span>−</span>':'♫ algumas músicas que me lembram você <span>＋</span>';
+ });
+ choices.forEach((choice,index)=>{
+  choice.addEventListener('click',()=>{
+   const id=choice.dataset.track;
+   player.src='https://open.spotify.com/embed/track/'+id+'?utm_source=generator&theme=0';
+   fallback.href='https://open.spotify.com/track/'+id;
+   heading.textContent='música '+(index+1)+' ♡';
+   choices.forEach(c=>c.classList.toggle('active',c===choice));
+  });
+ });
+})();
+</script>
+</body>
+</html>
